@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Dla Dany</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+<style>
+html,body{margin:0;height:100%;background:#10180c;overflow:hidden}
+#bg{position:fixed;inset:-40px;background:url(photo.jpg) center/cover;filter:blur(28px) brightness(.55)}
+#photo{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
+#play{position:fixed;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;
+display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
+#play span{width:96px;height:96px;margin-bottom:max(9vh,env(safe-area-inset-bottom));border-radius:50%;
+background:rgba(255,255,255,.92);box-shadow:0 6px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#play svg{width:44px;height:44px;margin-left:8px;fill:#2f4a1c}
+#play.on span{visibility:hidden}
+#play:focus-visible span{outline:4px solid #fff;outline-offset:4px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<img id="photo" src="photo.jpg" alt="Tata Tadeusz pod winoroślą">
+<audio id="a" src="message.mp3" preload="auto" autoplay></audio>
+<button id="play" aria-label="Odtwórz wiadomość"><span><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z"/></svg></span></button>
+<script>
+const a=document.getElementById('a'),b=document.getElementById('play');
+const sync=()=>{b.classList.toggle('on',!a.paused&&!a.ended);
+b.setAttribute('aria-label',a.paused||a.ended?'Odtwórz wiadomość':'Zatrzymaj')};
+['play','playing','pause','ended'].forEach(e=>a.addEventListener(e,sync));
+b.addEventListener('click',()=>{a.paused||a.ended?a.play().catch(sync):a.pause()});
+a.play().catch(sync); // blocked by the browser: the play button stays visible
+</script>
+</body>
+</html>
