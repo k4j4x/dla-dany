@@ -11,11 +11,13 @@ html,body{margin:0;height:100%;background:#10180c;overflow:hidden}
 #bg{position:fixed;inset:-40px;background:url(photo.jpg) center/cover;filter:blur(28px) brightness(.55)}
 #photo{position:fixed;inset:0;width:100%;height:100%;object-fit:contain}
 #play{position:fixed;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;
-display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
+display:flex;flex-direction:column;align-items:center;justify-content:flex-end;-webkit-tap-highlight-color:transparent}
 #play span{width:96px;height:96px;margin-bottom:max(9vh,env(safe-area-inset-bottom));border-radius:50%;
 background:rgba(255,255,255,.92);box-shadow:0 6px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 #play svg{width:44px;height:44px;margin-left:8px;fill:#2f4a1c}
-#play.on span{visibility:hidden}
+#play b{font:800 min(21vw,13vh,150px)/1.1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;margin-bottom:2vh;
+text-shadow:0 2px 6px rgba(0,0,0,.8),0 4px 30px rgba(0,0,0,.7)}
+#play.on span,#play.on b{visibility:hidden}
 #play:focus-visible span{outline:4px solid #fff;outline-offset:4px}
 </style>
 </head>
@@ -23,7 +25,7 @@ background:rgba(255,255,255,.92);box-shadow:0 6px 30px rgba(0,0,0,.45);display:f
 <div id="bg"></div>
 <img id="photo" src="photo.jpg" alt="Tata Tadeusz pod winoroślą">
 <audio id="a" src="message.mp3" preload="auto" autoplay></audio>
-<button id="play" aria-label="Odtwórz wiadomość"><span><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z"/></svg></span></button>
+<button id="play" aria-label="Odtwórz wiadomość"><b>Kliknij</b><span><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z"/></svg></span></button>
 <script>
 const a=document.getElementById('a'),b=document.getElementById('play');
 const sync=()=>{b.classList.toggle('on',!a.paused&&!a.ended);
